@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Personal Website</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Welcome to My Personal Website</h1>
+        <p>My Portfolio | Education | Projects | Skills</p>
+    </header>
+
+    <nav>
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="container">
+
+        <!-- Biography -->
+        <section id="about">
+            <h2>About Me</h2>
+
+            <img src="https://placehold.co/180x180?text=My+Photo"
+                 alt="My Profile Photo" class="profile">
+
+            <p>
+                Hello! My name is <strong>Syed Munsif Ali</strong>.
+                I am a Software Engineering Technology student
+                interested in <b>Web Development</b>,
+                <i>Artificial Intelligence</i> and technology.
+            </p>
+
+            <p>
+                My goal is to become a skilled software engineer
+                and develop useful applications.
+            </p>
+        </section>
+
+        <!-- Education -->
+        <section id="education">
+            <h2>Education</h2>
+
+            <table>
+                <tr>
+                    <th>Degree</th>
+                    <th>Institute</th>
+                    <th>Field</th>
+                </tr>
+
+                <tr>
+                    <td>Bachelor's Degree</td>
+                    <td>UIT University</td>
+                    <td>Software Engineering Technology</td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- Projects -->
+        <section id="projects">
+            <h2>My Projects</h2>
+
+            <ul>
+                <li>Automated Irrigation System</li>
+                <li>Farm Monitoring Website</li>
+                <li>Personal Portfolio Website</li>
+            </ul>
+
+            <p>
+                My major project is an
+                <strong>Automated Irrigation System</strong>
+                using ESP32 and different sensors.
+            </p>
+        </section>
+
+        <!-- Skills -->
+        <section id="skills">
+            <h2>Technical Skills</h2>
+
+            <ol>
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+                <li>Python</li>
+                <li>C++</li>
+                <li>Git and GitHub</li>
+            </ol>
+        </section>
+
+        <!-- Image and Image Hyperlink -->
+        <section>
+            <h2>Useful Links</h2>
+
+            <p>
+                Visit my favorite development platform:
+                <a href="https://github.com/" target="_blank">
+                    GitHub
+                </a>
+            </p>
+
+            <a href="https://www.google.com/" target="_blank">
+                <img src="https://placehold.co/250x100?text=Visit+Google"
+                     alt="Google Link" class="link-image">
+            </a>
+        </section>
+
+        <!-- Image Map -->
+        <section>
+            <h2>Image Map Example</h2>
+
+            <p>Click different areas of the image below.</p>
+
+            <img
+                src="https://placehold.co/400x200/1e3a8a/ffffff?text=Google+%7C+GitHub"
+                alt="Clickable Image Map"
+                usemap="#mymap"
+                class="map-image">
+
+            <map name="mymap">
+                <area shape="rect"
+                      coords="0,0,200,200"
+                      href="https://www.google.com/"
+                      alt="Google"
+                      target="_blank">
+
+                <area shape="rect"
+                      coords="200,0,400,200"
+                      href="https://github.com/"
+                      alt="GitHub"
+                      target="_blank">
+            </map>
+        </section>
+
+        <!-- Contact Form -->
+        <section id="contact">
+            <h2>Contact Me</h2>
+
+            <form onsubmit="submitForm(event)">
+
+                <label for="name">Your Name:</label>
+                <input type="text" id="name"
+                       placeholder="Enter your name" required>
+
+                <label for="email">Your Email:</label>
+                <input type="email" id="email"
+                       placeholder="Enter your email" required>
+
+                <label for="message">Your Message:</label>
+                <textarea id="message"
+                          placeholder="Write your message"
+                          required></textarea>
+
+                <button type="submit">Submit</button>
+
+            </form>
+
+            <p id="form-result"></p>
+        </section>
+
+        <!-- Bookmark -->
+        <section>
+            <h2>Page Navigation</h2>
+            <a href="#about">Go Back to About Section</a>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>© 2026 Syed Munsif Ali | Personal Website</p>
+    </footer>
+
+    <script>
+        function submitForm(event) {
+            event.preventDefault();
+
+            document.getElementById("form-result").innerHTML =
+                "Thank you! Your form has been submitted successfully.";
+        }
+    </script>
+
+</body>
+</html>

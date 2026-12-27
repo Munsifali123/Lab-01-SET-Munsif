@@ -1,0 +1,338 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM and BOM Manipulation</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f0f4f8;
+            padding: 30px;
+            transition: background-color 0.4s;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #ccc;
+        }
+
+        h1 {
+            color: darkblue;
+        }
+
+        h2 {
+            color: #17365d;
+            margin-top: 30px;
+        }
+
+        button {
+            background-color: #17365d;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            margin: 7px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #2874a6;
+        }
+
+        p {
+            padding: 10px;
+            background-color: #eaf0f6;
+            border-radius: 5px;
+        }
+
+        #info {
+            text-align: left;
+            overflow-wrap: anywhere;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1 id="heading">Welcome to JavaScript DOM and BOM</h1>
+
+    <p id="paragraph">
+        Click the buttons below to explore JavaScript functionality.
+    </p>
+
+    <!-- DOM Manipulation -->
+
+    <h2>DOM Manipulation</h2>
+
+    <button onclick="changeText()">
+        Change Text Content
+    </button>
+
+    <button onclick="changeBackground()">
+        Change Background Color
+    </button>
+
+    <button onclick="showDateTime()">
+        Show Current Date & Time
+    </button>
+
+    <p id="result"></p>
+
+    <!-- BOM Manipulation -->
+
+    <h2>BOM Manipulation</h2>
+
+    <button onclick="openNewWindow()">
+        Open New Window
+    </button>
+
+    <button onclick="closeNewWindow()">
+        Close Opened Window
+    </button>
+
+    <button onclick="showBrowserInfo()">
+        Show Browser Information
+    </button>
+
+    <button onclick="goBack()">
+        Navigate Back
+    </button>
+
+    <button onclick="goForward()">
+        Navigate Forward
+    </button>
+
+    <div id="info"></div>
+
+</div>
+
+<script>
+
+    // DOM TASK 1: Change Text Content
+
+    let textCount = 0;
+
+    function changeText() {
+
+        const headings = [
+            "Welcome to My Website!",
+            "JavaScript is Interactive!",
+            "DOM Manipulation is Easy!",
+            "Learning Web Development!",
+            "Text Changed Successfully!"
+        ];
+
+        const paragraphs = [
+            "This is the first text change.",
+            "This is the second text change.",
+            "This is the third text change.",
+            "This is the fourth text change.",
+            "This is the fifth text change."
+        ];
+
+        let index = textCount % 5;
+
+        document.getElementById("heading").innerHTML =
+            headings[index];
+
+        document.getElementById("paragraph").innerHTML =
+            paragraphs[index];
+
+        textCount++;
+    }
+
+
+    // DOM TASK 2: Change Background Color
+
+    let colorCount = 0;
+
+    function changeBackground() {
+
+        const colors = [
+            "#ffcccc",
+            "#ccffcc",
+            "#ccccff",
+            "#ffffcc",
+            "#d9b3ff",
+            "#b3e6ff",
+            "#ffd9b3"
+        ];
+
+        let index = colorCount % colors.length;
+
+        document.body.style.backgroundColor = colors[index];
+
+        document.getElementById("result").innerHTML =
+            "Background color changed to " + colors[index];
+
+        colorCount++;
+    }
+
+
+    // DOM TASK 3: Show Current Date and Time
+
+    let dateCount = 0;
+
+    function showDateTime() {
+
+        let currentDate = new Date();
+
+        document.getElementById("result").innerHTML =
+            "Click " + (dateCount + 1) +
+            ": Current Date & Time: " + currentDate.toLocaleString();
+
+        dateCount++;
+    }
+
+
+    // BOM TASK 1: Open a New Window
+
+    let newWindow = null;
+    let windowCount = 0;
+
+    function openNewWindow() {
+
+        const websites = [
+            "https://www.google.com",
+            "https://www.github.com",
+            "https://www.wikipedia.org",
+            "https://www.youtube.com",
+            "https://www.w3schools.com"
+        ];
+
+        let index = windowCount % websites.length;
+
+        if (newWindow && !newWindow.closed) {
+            newWindow.close();
+        }
+
+        newWindow = window.open(
+            websites[index],
+            "_blank"
+        );
+
+        document.getElementById("info").innerHTML =
+            "Opening website " + (index + 1) + ": " +
+            websites[index];
+
+        windowCount++;
+    }
+
+
+    // BOM TASK 2: Close the Opened Window
+
+    let closeCount = 0;
+
+    function closeNewWindow() {
+
+        if (newWindow && !newWindow.closed) {
+
+            newWindow.close();
+
+            document.getElementById("info").innerHTML =
+                "Opened window closed successfully. Click " +
+                (closeCount + 1);
+
+        } else {
+
+            document.getElementById("info").innerHTML =
+                "No opened window available to close. Click " +
+                (closeCount + 1);
+        }
+
+        closeCount++;
+    }
+
+
+    // BOM TASK 3: Show Browser Information
+
+    let browserCount = 0;
+
+    function showBrowserInfo() {
+
+        let information = [
+            "Screen Width: " + screen.width +
+            "<br>Screen Height: " + screen.height,
+
+            "Available Screen Width: " + screen.availWidth +
+            "<br>Available Screen Height: " + screen.availHeight,
+
+            "Browser Information: " + navigator.userAgent,
+
+            "Platform: " + navigator.platform +
+            "<br>Language: " + navigator.language,
+
+            "Browser Details: " + navigator.appName +
+            "<br>Online Status: " + navigator.onLine
+        ];
+
+        let index = browserCount % 5;
+
+        document.getElementById("info").innerHTML =
+            "<p>" + information[index] + "</p>";
+
+        browserCount++;
+    }
+
+
+    // BOM TASK 4: Navigate Back
+
+    let backCount = 0;
+
+    function goBack() {
+
+        const messages = [
+            "Going back to the previous page.",
+            "Back navigation click 2.",
+            "Back navigation click 3.",
+            "Back navigation click 4.",
+            "Back navigation click 5."
+        ];
+
+        document.getElementById("info").innerHTML =
+            messages[backCount % 5];
+
+        backCount++;
+
+        window.history.back();
+    }
+
+
+    // BOM TASK 5: Navigate Forward
+
+    let forwardCount = 0;
+
+    function goForward() {
+
+        const messages = [
+            "Going forward to the next page.",
+            "Forward navigation click 2.",
+            "Forward navigation click 3.",
+            "Forward navigation click 4.",
+            "Forward navigation click 5."
+        ];
+
+        document.getElementById("info").innerHTML =
+            messages[forwardCount % 5];
+
+        forwardCount++;
+
+        window.history.forward();
+    }
+
+    console.log("DOM and BOM Lab Successfully Loaded!");
+
+</script>
+
+</body>
+</html>
